@@ -6,8 +6,6 @@ Convert SVN Repositories to Git Repositories
 1. Retrieve a list of all Subversion committers
 -----------------------------------------------
 
-::
-
     $ svn log -q https://svn.example.com/repository_name | \
     awk -F '|' '/^r/ {sub("^ ", "", $2); sub(" $", "", $2); \
     print $2" = "$2" <"$2">"}' | sort -u > authors-transform.txt
@@ -22,8 +20,6 @@ into this::
 
 2. Clone the Subversion repository using git-svn
 ------------------------------------------------
-
-::
 
     git svn clone [SVN repo URL] --no-metadata -A authors-transform.txt --stdlayout ~/temp
 
@@ -41,8 +37,6 @@ If your svn repo was using svn:ignore properties, you can easily convert this to
 -------------------------------------------
 
 First, create a bare repository and make its default branch match svn’s "trunk” branch name.
-
-::
 
     git init --bare ~/new-bare.git
     cd ~/new-bare.git
@@ -96,8 +90,6 @@ Example of how to move your local bare repository to a gitolite repository::
 
 8. Clone new local copy
 -----------------------
-
-::
 
     mv old-svn-copy old-svn-copy.backup
     git clone git@remote_host:repository_name.git
